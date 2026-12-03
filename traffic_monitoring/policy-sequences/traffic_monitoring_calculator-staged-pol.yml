@@ -1,0 +1,18 @@
+kind: StagedPolicySequence
+apiVersion: api.ibm.com/v1
+metadata:
+  name: traffic_monitoring_calculator-staged-pol
+  namespace: traffic_monitoring
+  version: '1.0'
+  tags: []
+  labels:
+    gatewayTypes:
+      - webMethods
+spec:
+  routing:
+    - $ref: >-
+        traffic_monitoring:default-route-traffic_monitoring_calculator-staged-pol:1.0
+  monitoring:
+    - $ref: traffic_monitoring:monitor_traffic:1.0
+  security:
+    - $ref: traffic_monitoring:iam:1.0

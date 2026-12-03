@@ -1,0 +1,26 @@
+kind: IAM
+apiVersion: api.ibm.com/v1
+metadata:
+  name: iam
+  namespace: traffic_monitoring
+  version: '1.0'
+  tags: []
+  labels:
+    gatewayTypes:
+      - webMethods
+spec:
+  accessControl:
+    - - httpBasic:
+          applicationSecurity:
+            mode: authorize
+      - apiKey:
+          applicationSecurity:
+            mode: authorize
+  extensions:
+    webm-gateway:
+      apiVersion: api.ibm.com/v1
+      spec:
+        triggerPolicyViolation: true
+        authenticationMode: ANY
+        accessControl: {}
+        allowAnonymous: {}

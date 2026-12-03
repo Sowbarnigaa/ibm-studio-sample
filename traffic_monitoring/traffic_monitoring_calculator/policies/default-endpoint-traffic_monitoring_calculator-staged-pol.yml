@@ -1,0 +1,19 @@
+kind: SOAPEndpoint
+apiVersion: api.ibm.com/v1
+metadata:
+  name: default-endpoint-traffic_monitoring_calculator-staged-pol
+  namespace: traffic_monitoring
+  version: '1.0'
+  tags: []
+  labels:
+    gatewayTypes:
+      - webMethods
+spec:
+  url: http://www.dneonline.com/calculator.asmx
+  connectTimeout: 300
+  readTimeout: 200
+  serviceRegistryParameters:
+    - name: ''
+      value: ''
+  optimizationMethod: MTOM
+  passWSSecurityHeaders: true

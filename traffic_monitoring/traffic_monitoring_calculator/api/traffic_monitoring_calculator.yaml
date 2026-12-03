@@ -1,0 +1,15 @@
+kind: API
+apiVersion: api.ibm.com/v1
+metadata:
+  name: traffic_monitoring_calculator
+  version: '1.1'
+  namespace: traffic_monitoring
+  tags: []
+  type: SOAP
+spec:
+  api-spec:
+    $path: ./traffic_monitoring_calculator_Dhatcalculator.wsdl
+  policy-sequence:
+    - $ref: traffic_monitoring:traffic_monitoring_calculator-staged-pol:1.0
+  uriSchemes:
+    $ref: traffic_monitoring:traffic_monitoring_calculator-uri:1.0

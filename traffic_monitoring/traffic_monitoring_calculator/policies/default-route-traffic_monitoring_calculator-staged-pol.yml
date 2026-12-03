@@ -1,0 +1,15 @@
+kind: Route
+apiVersion: api.ibm.com/v1
+metadata:
+  name: default-route-traffic_monitoring_calculator-staged-pol
+  namespace: traffic_monitoring
+  version: '1.0'
+  tags:
+    - default
+  labels:
+    gatewayTypes:
+      - webMethods
+spec:
+  default-endpoint:
+    $ref: >-
+      traffic_monitoring:default-endpoint-traffic_monitoring_calculator-staged-pol:1.0

@@ -1,0 +1,17 @@
+kind: URISchemes
+apiVersion: api.ibm.com/v1
+metadata:
+  name: traffic_monitoring_calculator-uri
+  namespace: traffic_monitoring
+  version: '1.0'
+  tags: []
+spec:
+  uriSchemes:
+    - http
+  extensions:
+    webm-gateway:
+      apiVersion: api.ibm.com/v1
+      spec:
+        soap:
+          version: '1.1'
+          validateVersion: false

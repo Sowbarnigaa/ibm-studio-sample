@@ -1,0 +1,33 @@
+kind: MonitorTraffic
+apiVersion: api.ibm.com/v1
+metadata:
+  name: monitor_traffic
+  namespace: traffic_monitoring
+  version: '1.0'
+  tags: []
+  labels:
+    gatewayTypes:
+      - webMethods
+spec:
+  condition: >-
+    ${faultCount} equals 10 and ${avgResponseTime} greaterThan 10 and
+    ${requestCount} lessThan 100
+  applications:
+    - d6d9d492-8ff7-4e59-9fc2-c53c8615f29f
+    - 0b8e17fc-352c-4b5a-a0af-47a5f78e9486
+  alert-configuration:
+    interval: 2cw
+    frequency: always
+    message: Throtting reached!
+  notify-on-breach:
+    - api_gateway
+    - dev_portals
+    - email:
+        - nas@sag.com
+        - daso@sag.com
+    - snmp
+    - jdbc
+    - centraSite
+    - elasticsearch
+    - log-file:
+        level: info
